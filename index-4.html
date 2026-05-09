@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DUO CLINIC – مركز التجميل والصحة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e2c97e;
+  --gold-dark: #8a6e2f;
+  --black: #0a0a0a;
+  --dark: #111111;
+  --card: #161616;
+  --card-border: #252525;
+  --text: #e8e0d0;
+  --muted: #7a7060;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--text); font-family: 'Tajawal', sans-serif; direction: rtl; overflow-x: hidden; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 70px;
+  background: rgba(10,10,10,0.94); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+  transition: background .3s;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(201,168,76,0.35); }
+.logo-text { line-height: 1.1; }
+.logo-text .top { font-family: 'Playfair Display', serif; font-size: 18px; color: #fff; letter-spacing: 3px; }
+.logo-text .bottom { font-size: 9px; color: var(--muted); letter-spacing: 4px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; transition: color .25s; position: relative; }
+.nav-links a::after { content: ''; position: absolute; bottom: -3px; right: 0; width: 0; height: 1px; background: var(--gold); transition: width .3s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border: 1px solid var(--gold); border-radius: 30px;
+  background: transparent; color: var(--gold); font-family: 'Tajawal', sans-serif;
+  font-size: 14px; cursor: pointer; text-decoration: none;
+  transition: background .25s, color .25s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--black); }
+.nav-cta svg { width: 15px; height: 15px; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 100px 80px 80px;
+  position: relative;
+  overflow: hidden;
+  gap: 60px;
+}
+.hero-glow {
+  position: absolute; width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+  left: 10%; top: 50%; transform: translateY(-50%);
+  pointer-events: none; animation: pulse 6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:.5; transform:translateY(-50%) scale(1); }
+  50% { opacity:1; transform:translateY(-50%) scale(1.08); }
+}
+/* Logo side (left) */
+.hero-logo-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-circle {
+  width: 360px; height: 360px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: grid; place-items: center;
+  position: relative;
+  animation: float 8s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+}
+.hero-circle::before {
+  content: ''; position: absolute; inset: 18px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.12);
+}
+.hero-circle::after {
+  content: ''; position: absolute; inset: 36px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.06);
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.hero-circle img {
+  width: 260px; height: 260px; border-radius: 50%;
+  object-fit: cover; position: relative; z-index: 1;
+  filter: drop-shadow(0 0 40px rgba(201,168,76,0.25));
+}
+/* Content side (right) */
+.hero-content { max-width: 560px; position: relative; z-index: 2; justify-self: end; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border: 1px solid rgba(201,168,76,0.3); border-radius: 30px;
+  font-size: 12px; color: var(--gold); margin-bottom: 32px; letter-spacing: 1px;
+}
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.hero-h1 { font-size: clamp(48px,6vw,80px); font-weight: 700; line-height: 1.05; color: #fff; }
+.hero-h1 em { font-style: italic; color: var(--gold); font-family: 'Playfair Display', serif; }
+.hero-desc { margin-top: 28px; font-size: 16px; color: var(--muted); line-height: 1.8; max-width: 440px; }
+.hero-actions { display: flex; gap: 16px; margin-top: 44px; flex-wrap: wrap; }
+.btn-primary {
+  padding: 14px 32px; background: var(--gold); color: var(--black);
+  border: none; border-radius: 4px; font-family: 'Tajawal', sans-serif;
+  font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background .25s, transform .2s;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-secondary {
+  padding: 14px 32px; background: transparent; color: var(--text);
+  border: 1px solid var(--card-border); border-radius: 4px;
+  font-family: 'Tajawal', sans-serif; font-size: 15px; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: border-color .25s, color .25s;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── SECTION SHARED ── */
+section { position: relative; z-index: 1; }
+.section-label { display: block; font-size: 12px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; text-align: center; }
+.section-title { font-size: clamp(32px,4vw,52px); font-weight: 700; text-align: center; line-height: 1.1; color: #fff; }
+.section-title em { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); }
+.divider-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 20px auto 0; }
+
+/* ── SERVICES ── */
+#services { padding: 120px 60px; background: var(--dark); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px; margin-top: 64px; max-width: 1300px; margin-inline: auto;
+}
+.service-card {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 8px;
+  padding: 32px 28px; position: relative; overflow: hidden;
+  transition: border-color .3s, transform .3s;
+  opacity: 0; transform: translateY(30px);
+}
+.service-card.visible { animation: fadeUp .6s forwards; }
+@keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+.service-card:nth-child(2){animation-delay:.1s}
+.service-card:nth-child(3){animation-delay:.2s}
+.service-card:nth-child(4){animation-delay:.3s}
+.service-card:nth-child(5){animation-delay:.4s}
+.service-card:nth-child(6){animation-delay:.5s}
+.service-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-6px); }
+.service-card::before {
+  content: ''; position: absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform: scaleX(0); transition: transform .4s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.card-num { font-size: 11px; color: var(--gold-dark); letter-spacing: 2px; margin-bottom: 14px; opacity:.5; }
+.card-icon { width:48px; height:48px; border-radius:10px; background:rgba(201,168,76,0.12); display:grid; place-items:center; margin-bottom:18px; }
+.card-icon svg { width:24px; height:24px; color:var(--gold); }
+.card-title { font-size:20px; font-weight:700; color:#fff; margin-bottom:4px; }
+.card-en { font-size:11px; color:var(--gold); letter-spacing:2px; margin-bottom:20px; opacity:.8; }
+.card-list { list-style:none; }
+.card-list li { font-size:13.5px; color:var(--muted); padding:5px 0; display:flex; align-items:center; gap:8px; border-bottom:1px solid rgba(255,255,255,0.04); }
+.card-list li:last-child { border-bottom: none; }
+.card-list li::before { content:'◆'; font-size:5px; color:var(--gold); flex-shrink:0; }
+/* sub-items (حقونات etc.) */
+.card-list .sub-label { font-size:12px; color:rgba(201,168,76,0.7); padding-top:8px; padding-bottom:2px; font-weight:600; border-bottom:none; }
+.card-list .sub-label::before { content:''; }
+.card-list .sub-item { padding-right:14px; }
+.card-list .sub-item::before { content:'–'; font-size:10px; color:var(--gold-dark); }
+
+/* ── ABOUT ── */
+#about {
+  padding: 120px 80px; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center; max-width: 1300px; margin: 0 auto;
+}
+.about-label { display:block; font-size:12px; color:var(--gold); letter-spacing:3px; margin-bottom:20px; }
+.about-h2 { font-size:clamp(36px,4vw,56px); font-weight:700; line-height:1.05; color:#fff; }
+.about-h2 em { font-family:'Playfair Display',serif; font-style:italic; color:var(--gold); }
+.about-divider { width:50px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin:24px 0; }
+.about-body { font-size:15px; color:var(--muted); line-height:1.9; }
+.about-body p+p { margin-top:14px; }
+.about-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--card-border); margin-top:48px; border:1px solid var(--card-border); border-radius:6px; overflow:hidden; }
+.stat { background:var(--card); padding:24px 20px; text-align:center; }
+.stat-num { font-family:'Playfair Display',serif; font-size:32px; color:var(--gold); }
+.stat-label { font-size:12px; color:var(--muted); margin-top:4px; }
+.about-visual { display:grid; place-items:center; }
+.about-ring {
+  width:300px; height:300px; border-radius:50%;
+  border:1px solid rgba(201,168,76,0.2); display:grid; place-items:center;
+  position:relative; animation:spin-slow 30s linear infinite;
+}
+@keyframes spin-slow { to{transform:rotate(360deg);} }
+.about-ring::before { content:''; position:absolute; inset:20px; border-radius:50%; border:1px solid rgba(201,168,76,0.08); }
+.about-ring-inner {
+  width:200px; height:200px; border-radius:50%;
+  border:1px solid rgba(201,168,76,0.25);
+  display:grid; place-items:center;
+  animation:spin-slow 30s linear infinite reverse;
+}
+.about-ring-inner img { width:160px; height:160px; border-radius:50%; object-fit:cover; filter:drop-shadow(0 0 20px rgba(201,168,76,0.3)); }
+
+/* ── FLOAT BUTTONS ── */
+.float-buttons { position:fixed; left:24px; bottom:40px; display:flex; flex-direction:column; gap:12px; z-index:99; }
+.float-btn { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; text-decoration:none; box-shadow:0 4px 20px rgba(0,0,0,0.4); transition:transform .2s; }
+.float-btn:hover { transform:scale(1.1); }
+.float-btn.whatsapp { background:#25d366; }
+.float-btn.phone { background:var(--gold); }
+.float-btn svg { width:22px; height:22px; color:#fff; }
+
+/* ── FOOTER ── */
+footer { border-top:1px solid var(--card-border); padding:48px 60px; text-align:center; background:var(--dark); }
+.footer-logo-img { width:70px; height:70px; border-radius:50%; object-fit:cover; margin-bottom:12px; border:1px solid rgba(201,168,76,0.3); }
+.footer-tagline { font-size:11px; color:var(--muted); letter-spacing:3px; }
+.footer-copy { font-size:12px; color:var(--muted); margin-top:28px; opacity:.4; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:700px){
+  nav { padding:0 20px; }
+  .nav-links { display:none; }
+  #hero { grid-template-columns:1fr; padding:100px 24px 60px; text-align:center; }
+  .hero-logo-side { order:-1; }
+  .hero-circle { width:220px; height:220px; margin:0 auto; }
+  .hero-circle img { width:170px; height:170px; }
+  .hero-content { justify-self:center; }
+  .hero-actions { justify-content:center; }
+  .services-grid { grid-template-columns:1fr; }
+  #about { grid-template-columns:1fr; padding:80px 24px; gap:48px; }
+  .about-visual { display:none; }
+  #services { padding:80px 24px; }
+  footer { padding:40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-cta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    احجز موعد
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">أقسامنا</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <a href="#" class="nav-logo">
+    <div class="logo-text">
+      <div class="top">DUO</div>
+      <div class="bottom">CLINIC</div>
+    </div>
+    <img src="logo.png" alt="DUO CLINIC Logo" />
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-logo-side">
+    <div class="hero-circle">
+      <img src="logo.png" alt="DUO CLINIC" />
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      DUO CLINIC – مركز التجميل والصحة
+    </div>
+    <h1 class="hero-h1">جمالك يبدأ<br><em>من هنا.</em></h1>
+    <p class="hero-desc">
+      مركز طبي متكامل يجمع بين الخبرة والتقنيات الحديثة في مجالات طب الأسنان، الجراحة التجميلية، الأمراض الجلدية، التغذية والمعالجة الفيزيائية – تحت سقف واحد.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">
+        اكتشف خدماتنا
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a href="#contact" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        اتصل بنا
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="section-label">– أقسامنا –</span>
+  <h2 class="section-title">خدمات متكاملة<br><em>تحت سقف واحد</em></h2>
+  <div class="divider-line"></div>
+
+  <div class="services-grid">
+
+    <!-- 01 العيادة السنية -->
+    <div class="service-card" data-observe>
+      <div class="card-num">01</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2c-2.5 0-5 1.5-5 4 0 1.5.5 3 1 4.5.5 2 1 4.5 2 6 .3 1 .7 2 2 2s1.7-1 2-2c1-1.5 1.5-4 2-6 .5-1.5 1-3 1-4.5 0-2.5-2.5-4-5-4z"/>
+        </svg>
+      </div>
+      <div class="card-title">العيادة السنية</div>
+      <div class="card-en">Dental Care</div>
+      <ul class="card-list">
+        <li>جراحة الفم والأسنان</li>
+        <li>معالجات وابتسامات هوليوود</li>
+        <li>تبييض الأسنان</li>
+        <li>زرع الأسنان</li>
+        <li>تقويم الأسنان</li>
+        <li>طب أسنان الأطفال</li>
+      </ul>
+    </div>
+
+    <!-- 02 الجراحة التجميلية -->
+    <div class="service-card" data-observe>
+      <div class="card-num">02</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 14.5l-4.9 2.7.9-5.5L4 7.8l5.5-.8z"/>
+        </svg>
+      </div>
+      <div class="card-title">الجراحة التجميلية</div>
+      <div class="card-en">Plastic Surgery</div>
+      <ul class="card-list">
+        <li>كافة العمليات الجراحية</li>
+        <li>تكبير وتصغير الثدي</li>
+        <li>نحت الجسم</li>
+        <li>شد الوجه الجزئي والكامل</li>
+        <li>قص وشد الأجفان</li>
+        <li>شفط اللغلوغ</li>
+      </ul>
+    </div>
+
+    <!-- 03 العيادة الجلدية والتجميلية -->
+    <div class="service-card" data-observe>
+      <div class="card-num">03</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="card-title">العيادة الجلدية والتجميلية</div>
+      <div class="card-en">Dermatology & Aesthetics</div>
+      <ul class="card-list">
+        <li>المعالجات الجلدية</li>
+        <li class="sub-label">الحقونات</li>
+        <li class="sub-item">إكسوزوم للشعر</li>
+        <li class="sub-item">فيلر</li>
+        <li class="sub-item">بوتوكس</li>
+        <li class="sub-item">حقن النضارة</li>
+        <li>ديرمابين مع ميزو</li>
+      </ul>
+    </div>
+
+    <!-- 04 قسم الأجهزة -->
+    <div class="service-card" data-observe>
+      <div class="card-num">04</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+        </svg>
+      </div>
+      <div class="card-title">قسم الأجهزة</div>
+      <div class="card-en">Medical Devices</div>
+      <ul class="card-list">
+        <li>ليزر إزالة الشعر</li>
+        <li>ليزر علاج الفطور</li>
+        <li>معالجة الأظافر</li>
+        <li>جهاز شفط الدهون</li>
+        <li>جهاز إزالة الوشم</li>
+        <li>تنظيف البشرة والتقشير</li>
+      </ul>
+    </div>
+
+    <!-- 05 قسم التغذية -->
+    <div class="service-card" data-observe>
+      <div class="card-num">05</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 8h1a4 4 0 010 8h-1"/>
+          <path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/>
+          <line x1="6" y1="1" x2="6" y2="4"/>
+          <line x1="10" y1="1" x2="10" y2="4"/>
+          <line x1="14" y1="1" x2="14" y2="4"/>
+        </svg>
+      </div>
+      <div class="card-title">قسم التغذية</div>
+      <div class="card-en">Nutrition</div>
+      <ul class="card-list">
+        <li>برامج التنحيف</li>
+        <li>برامج التسمين</li>
+        <li>التغذية العلاجية</li>
+        <li>متابعة دورية متخصصة</li>
+      </ul>
+    </div>
+
+    <!-- 06 قسم المعالجات الفيزيائية -->
+    <div class="service-card" data-observe>
+      <div class="card-num">06</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+          <path d="M9 14l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="card-title">المعالجات الفيزيائية</div>
+      <div class="card-en">Physiotherapy</div>
+      <ul class="card-list">
+        <li>إعادة التأهيل الحركي</li>
+        <li>العلاج بالموجات الصوتية</li>
+        <li>علاج الآلام المزمنة</li>
+        <li>تقوية العضلات والمفاصل</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-ring">
+      <div class="about-ring-inner">
+        <img src="logo.png" alt="DUO CLINIC" />
+      </div>
+    </div>
+  </div>
+  <div>
+    <span class="about-label">– من نحن –</span>
+    <h2 class="about-h2">رؤية تجمع بين<br><em>الطب والفن</em></h2>
+    <div class="about-divider"></div>
+    <div class="about-body">
+      <p>DUO CLINIC هو مركز طبي متعدد التخصصات يقدّم باقة متكاملة من الخدمات في مجال طب الأسنان، الجراحة التجميلية، الأمراض الجلدية، أحدث الأجهزة الطبية، التغذية والمعالجة الفيزيائية.</p>
+      <p>نؤمن بأن الجمال انعكاسٌ للصحة، ولذلك نضع بين يدي مرضانا فريقاً من الأطباء والاختصاصيين، يعمل بأحدث التقنيات وفق أعلى معايير الجودة والسلامة، في بيئة راقية تحترم الخصوصية وتمنحك الراحة التامة.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-num">+500</div>
+        <div class="stat-label">عميل سعيد</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">أقسام طبية</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">تقييم المرضى</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <img src="logo.png" alt="DUO CLINIC" class="footer-logo-img" />
+  <div class="footer-tagline">مركز التجميل والصحة</div>
+  <div class="footer-copy">© 2025 DUO CLINIC. جميع الحقوق محفوظة.</div>
+</footer>
+
+<!-- FLOAT BUTTONS -->
+<div class="float-buttons">
+  <a href="https://wa.me/1234567890" class="float-btn whatsapp" target="_blank" aria-label="واتساب">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <a href="tel:+1234567890" class="float-btn phone" aria-label="اتصل بنا">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+  </a>
+</div>
+
+<script>
+  // Card animation on scroll
+  const cards = document.querySelectorAll('.service-card[data-observe]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  cards.forEach(c => io.observe(c));
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(10,10,10,0.98)'
+      : 'rgba(10,10,10,0.94)';
+  });
+</script>
+</body>
+</html>
